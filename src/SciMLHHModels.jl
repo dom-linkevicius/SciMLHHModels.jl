@@ -33,10 +33,6 @@ export load_process_split_multiple_folders
 include("models/sciml_models.jl")
 export inf_tau_no_g_model
 export inf_tau_no_g_model_with_augment
-export inf_tau_no_g_model_with_augment_v2
-export inf_tau_no_g_model_with_augment_v3
-export inf_tau_no_g_model_with_augment_v4
-export inf_tau_no_g_model_with_augment_v5
 
 include("plotting/metrics_diagnostics.jl")
 export rmse

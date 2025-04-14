@@ -350,13 +350,13 @@ hp_nt_pooled = (;
     aug_N_layer=1,
 )
 
-model_pooled = inf_tau_no_g_model_with_augment_v2(
+model_pooled = inf_tau_no_g_model_with_augment(
     hp_nt_pooled
 );
 
 
 seed_pooled = 2
-pooled_suffix = "_model_v2_7_cells_no_kv18_kv42_kv123"
+pooled_suffix = "_model_7_cells_no_kv18_kv42_kv123"
 
 
 ###df_es_pooled = construct_early_stopping_df(
