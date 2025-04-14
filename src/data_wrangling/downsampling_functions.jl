@@ -1,6 +1,3 @@
-
-
-
 function M4downsample(t, s, nbins)
 
     if length(t) !== length(s)

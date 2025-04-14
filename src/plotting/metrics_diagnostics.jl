@@ -489,14 +489,6 @@ function df_to_zero_ebes(df, temp_range, v, nt_ctype)
             m2_τ(x) = ps[:m2_τ].model([η[5:6]; x])
             m2_∞(x) = ps[:m2_∞].model([η[7:8]; x])
 
-            ###            η = aug(ctype_vec)
-            ###
-            ###            m1_τ(x) = ps[:m1_τ].model([η[1:2]; temp_i; x])
-            ###            m1_∞(x) = ps[:m1_∞].model([η[3:4]; temp_i; x])
-            ###
-            ###            m2_τ(x) = ps[:m2_τ].model([η[5:6]; temp_i; x])
-            ###            m2_∞(x) = ps[:m2_∞].model([η[7:8]; temp_i; x])
-
             colcat(x) = collect(vcat(x...))
 
             push!(new_df, [c_i, t_i, collect(80v), 1 ./ colcat(m1_τ.(v)), 1 ./ colcat(m2_τ.(v)), colcat(m1_∞.(v)), colcat(m2_∞.(v))])
@@ -566,46 +558,12 @@ function df_to_zero_ebes_temp_version(df, temp_pairs, v_arr, nt_ctype)
                 τ2_t2 = first(ps[:m2_τ].model([η2[5:6]; v / 80]))
                 m2_t2 = first(ps[:m2_∞].model([η2[7:8]; v / 80]))
 
-                ###                η1 = aug(ctype_vec)
-                ###                η2 = aug(ctype_vec)
-                ###
-                ###                τ1_t1 = first(ps[:m1_τ].model([η1[1:2]; pn[1]; v / 80]))
-                ###                m1_t1 = first(ps[:m1_∞].model([η1[3:4]; pn[1]; v / 80]))
-                ###                τ2_t1 = first(ps[:m2_τ].model([η1[5:6]; pn[1]; v / 80]))
-                ###                m2_t1 = first(ps[:m2_∞].model([η1[7:8]; pn[1]; v / 80]))
-                ###
-                ###                τ1_t2 = first(ps[:m1_τ].model([η2[1:2]; pn[2]; v / 80]))
-                ###                m1_t2 = first(ps[:m1_∞].model([η2[3:4]; pn[2]; v / 80]))
-                ###                τ2_t2 = first(ps[:m2_τ].model([η2[5:6]; pn[2]; v / 80]))
-                ###                m2_t2 = first(ps[:m2_∞].model([η2[7:8]; pn[2]; v / 80]))
-
                 m1_q10 = m1_t1 / m1_t2
                 m2_q10 = m2_t1 / m2_t2
                 τ1_q10 = (1 / τ1_t1) / (1 / τ1_t2)
                 τ2_q10 = (1 / τ2_t1) / (1 / τ2_t2)
 
                 push!(new_df, [c_i, m1_q10, τ1_q10, m2_q10, τ2_q10, v, pair[1]])
-
-                #t_base = temp_norm[1]
-
-                ###            for t_i in temp_norm
-                ###
-                ###                η = aug([ctype_vec; t_i])
-                ###
-                ###                m1_τ_i = first(ps[:m1_τ].model([η[1:2]; v / 80]))
-                ###                m1_∞_i = first(ps[:m1_∞].model([η[3:4]; v / 80]))
-                ###
-                ###                m2_τ_i = first(ps[:m2_τ].model([η[5:6]; v / 80]))
-                ###                m2_∞_i = first(ps[:m2_∞].model([η[7:8]; v / 80]))
-                ###
-                ###                ###                td = t_i - t_base
-                ###                ###
-                ###                ###                q10_m1 = (m1_∞_i / m1_∞_b)^(10/(td))
-                ###                ###                q10_m2 = (m2_∞_i / m2_∞_b)^(10/(td))
-                ###                ###                q10_t1 = (m1_τ_i / m1_τ_b)^(10/(td))
-                ###                ###                q10_t2 = (m2_τ_i / m2_τ_b)^(10/(td))
-                ###                ###
-                ###push!(new_df, [c_i, t_i, m1_∞_i, 1 / m1_τ_i, m2_∞_i, 1 / m2_τ_i, v])
             end
         end
     end

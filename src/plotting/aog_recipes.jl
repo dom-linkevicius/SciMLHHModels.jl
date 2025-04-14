@@ -1,67 +1,3 @@
-###prot_renamer = renamer(
-###    :act_m90 => "Activation -90mV",
-###    :act_m80 => "Activation -80mV",
-###    :act_m70 => "Activation -70mV",
-###    :act_m60 => "Activation -60mV",
-###    :act_m50 => "Activation -50mV",
-###    :act_m40 => "Activation -40mV",/
-###    :act_m30 => "Activation -30mV",
-###    :act_m20 => "Activation -20mV",
-###    :act_m10 => "Activation -10mV",
-###    :act_0 => "Activation   0mV",
-###    :act_p10 => "Activation +10mV",
-###    :act_p20 => "Activation +20mV",
-###    :act_p30 => "Activation +30mV",
-###    :act_p40 => "Activation +40mV",
-###    :act_p50 => "Activation +50mV",
-###    :act_p60 => "Activation +60mV",
-###    :act_p70 => "Activation +70mV",
-###    :act_p80 => "Activation +80mV",
-###    ##
-###    :dea_m80 => "Deactivation -80mV",
-###    :dea_m70 => "Deactivation -70mV",
-###    :dea_m60 => "Deactivation -60mV",
-###    :dea_m50 => "Deactivation -50mV",
-###    :dea_m40 => "Deactivation -40mV",
-###    :dea_m30 => "Deactivation -30mV",
-###    :dea_m20 => "Deactivation -20mV",
-###    :dea_m10 => "Deactivation -10mV",
-###    :dea_0 => "Deactivation   0mV",
-###    :dea_p10 => "Deactivation +10mV",
-###    :dea_p20 => "Deactivation +20mV",
-###    :dea_p30 => "Deactivation +30mV",
-###    ##
-###    :ina_m40 => "Inactivation -40mV",
-###    :ina_m30 => "Inactivation -30mV",
-###    :ina_m20 => "Inactivation -20mV",
-###    :ina_m10 => "Inactivation -10mV",
-###    :ina_0 => "Inactivation   0mV",
-###    :ina_p10 => "Inactivation +10mV",
-###    :ina_p20 => "Inactivation +20mV",
-###    :ina_p30 => "Inactivation +30mV",
-###    :ina_p40 => "Inactivation +40mV",
-###    :ina_p50 => "Inactivation +50mV",
-###    :ina_p60 => "Inactivation +60mV",
-###    :ina_p70 => "Inactivation +70mV",
-###    ##
-###    :rec_50 => "Recovery 50ms",
-###    :rec_200 => "Recovery 200ms",
-###    :rec_350 => "Recovery 350ms",
-###    :rec_500 => "Recovery 500ms",
-###    :rec_650 => "Recovery 650ms",
-###    :rec_800 => "Recovery 800ms",
-###    :rec_950 => "Recovery 950ms",
-###    :rec_1100 => "Recovery 1100ms",
-###    :rec_1250 => "Recovery 1250ms",
-###    :rec_1400 => "Recovery 1400ms",
-###    :rec_1550 => "Recovery 1550ms",
-###    :rec_1700 => "Recovery 1700ms",
-###    :rec_1850 => "Recovery 1850ms",
-###    :rec_2000 => "Recovery 2000ms",
-###    :rec_2150 => "Recovery 2150ms",
-###    :rec_2300 => "Recovery 2300ms",
-###)
-
 prot_renamer = renamer(
     :act_m90 => "",
     :act_m80 => "",
@@ -229,38 +165,6 @@ function rows_cells_cols_prots(df, prot, types; nrows=5, w=100, h=100, data_colo
 end
 
 
-###### NEED TO RETHINK THE BELOW PLOT
-###function rows_types_cols_prots(df; w=100, h=100, data_color=:red, pred_color=:black, alpha=0.3)
-###
-###    df_flat = DataFrames.flatten(df, [:t, :data])
-###    df_rec, df_pred = groupby(df_flat, :data_type)
-###
-###    plt = data(df_rec) * visual(Lines, alpha=alpha) *
-###          mapping(
-###              :t => "Time (ms)",
-###              :data => "Normalized current (a.u.)",
-###              row=:ctype => cname_renamer,
-###              col=:protocol,
-###              color=:temp => renamer(("15" => "15°C", "25" => "25°C", "35" => "35°C")) => "Recorded at"
-###          ) +
-###          data(df_pred) * visual(Lines, alpha=alpha, label="Prediction", color=pred_color) *
-###          mapping(
-###              :t => "Time (ms)",
-###              :data => "Normalized current (a.u.)",
-###              row=:ctype => cname_renamer,
-###              col=:protocol,
-###          )
-###
-###    axis = (width=w, height=h)
-###    fig = draw(plt,
-###        legend=(; framevisible=false, position=:top),
-###        facet=(; linkxaxes=:minimal),
-###        axis=axis,)
-###
-###    return fig
-###end 
-
-
 function df_to_boxplot(df; w=100, h=100)
     df_flat = DataFrames.flatten(df, [:t, :data])
 
@@ -283,7 +187,6 @@ function df_to_boxplot(df; w=100, h=100)
               :model_type => model_renamer => "HH Model Type",
               :rmse => "RMSE (protocol traces level)",
               color=:model_type => model_renamer => "HH Model Type",
-              #layout=:temp => (x -> string(x) * " °C")
               layout=:ctype => cname_renamer
           )
 
@@ -362,7 +265,6 @@ function plot_early_stopping_bands(df; w=100, h=100)
 
     plt1 = data(df_unique_its) * mapping(:iteration, :low, :high, layout=:channel => cname_renamer) * visual(Band, color=(:black, 0.3), label="95% CI")
     plt2 = data(df_unique_its) * mapping(:iteration, :median, layout=:channel => cname_renamer) * visual(Lines, color=(:black, 0.8), label="Median")
-    ##plt3 = data(df) * mapping(:iteration, :val_rmse, layout=:channel => cname_renamer) * visual(Scatter, color=(:black, 0.8), label="Individual cells")
     plt4 = data(df_unique_mins) * mapping(:iteration, layout=:channel => cname_renamer) * visual(VLines, color=(:red, 0.8), label="Minimal Validation RMSE")
 
     axis = (width=w,
@@ -371,7 +273,6 @@ function plot_early_stopping_bands(df; w=100, h=100)
         xticks=0:30:300,
         xticklabelrotation=pi / 2
     )
-    ###fg = draw(plt1 + plt2 + plt3 + plt4,
     fg = draw(plt1 + plt2 + plt4,
         legend=(; framevisible=false, position=:top),
         axis=axis,
@@ -380,96 +281,6 @@ function plot_early_stopping_bands(df; w=100, h=100)
 
 end
 
-
-###function inf_tau_grid_bands(df, syms, labels, fig_inds, transformer; w=100, h=100, alpha=1.0)
-###
-###    tr = NamedTuple{Tuple(syms[1:end-1])}(transformer)
-###
-###    dfs = map(syms[1:end-1]) do sym
-###
-###        v = []
-###        temp = []
-###        q025 = []
-###        q975 = []
-###        meds = []
-###        ctype = []
-###
-###        for g in groupby(df, [:ctype, :temp])
-###
-###            mat_sym = cat(g[!, sym]..., dims=2)
-###
-###            q025_i = tr[sym].(quantile.(eachrow(mat_sym), 0.025))
-###            q975_i = tr[sym].(quantile.(eachrow(mat_sym), 0.975))
-###            med_i = tr[sym].(median.(eachrow(mat_sym)))
-###
-###            push!(v, g[1, :v])
-###            push!(temp, g[1, :temp])
-###            push!(ctype, g[1, :ctype])
-###            push!(q025, q025_i)
-###            push!(q975, q975_i)
-###            push!(meds, med_i)
-###        end
-###
-###        t = (v=v, low=q025, high=q975, median=meds, temp=temp, channel=ctype)
-###        DataFrame(t)
-###    end
-###
-###
-###    fig = Figure(; size=(w, h))
-###
-###    yscales = [
-###        identity,
-###        identity,
-###        log10,
-###        log10,
-###    ]
-###
-###
-###    grid_i = nothing
-###    for (sym, label, (i, j), df_i) in zip(syms[1:end-1], labels, fig_inds, dfs)
-###
-###        df_flat = flatten(df_i, [:v, :low, :high, :median])
-###
-###
-###        sub_i = fig[i, j]
-###        ###        plt_i = data(df_flat) * visual(Lines, alpha=alpha) * (
-###        ###                    mapping(
-###        ###                    :v => (x -> 80 * x) => "Voltage (mV)",
-###        ###                    sym => (x -> tr(x)),
-###        ###                    color=:temp => (x -> string(x) * " °C") => "Temperature",
-###        ###                    row=:ctype => cname_renamer
-###        ###                )
-###        ###                )
-###
-###        plt_i_1 = data(df_flat) *
-###                  mapping(:v, :low, :high, row=:channel => cname_renamer, color=:temp => (x -> string(x) * " °C") => "Temperature") *
-###                  visual(Band, alpha=alpha)
-###
-###        plt_i_2 = data(df_flat) *
-###                  mapping(:v, :median, row=:channel => cname_renamer, color=:temp => (x -> string(x) * " °C") => "Temperature") *
-###                  visual(Lines)
-###        plt_i = plt_i_1 + plt_i_2
-###
-###        if j == 1
-###            grid_i = draw!(sub_i, plt_i, axis=(; ylabel=label, titlevisible=false, yscale=yscales[j]))
-###        elseif j == 4
-###            grid_i = draw!(sub_i, plt_i, axis=(; ylabel=label, yscale=yscales[j]))
-###        else
-###            grid_i = draw!(sub_i, plt_i, axis=(; ylabel=label, titlevisible=false, yscale=yscales[j]))
-###        end
-###    end
-###
-###    legend!(fig[0, :], grid_i; nbanks=3, framevisible=false)
-###
-###
-###    rowsize!(fig.layout, 1, Relative(0.98))
-###
-###    for k in 1:3
-###        colgap!(fig.layout, k, -5)
-###    end
-###
-###    return fig
-###end
 
 function make_big_grid_bands(df, fb, sb, syms, labels, idx1, idx2, tr; w=100, h=100, alpha=1.0)
 
@@ -589,7 +400,6 @@ function inf_tau_grid_bands!(fig, df, syms, labels, fig_inds, transformer; w=100
             grid_i = draw!(sub_i, plt_i,
                 axis=(;
                     limits=(nothing, nothing, -0.1, 1.1),
-                    ###ylabel=label,
                     titlevisible=false,
                     ylabelvisible=false,
                     yscale=yscales[j],
@@ -599,7 +409,6 @@ function inf_tau_grid_bands!(fig, df, syms, labels, fig_inds, transformer; w=100
             grid_i = draw!(sub_i, plt_i,
                 axis=(;
                     limits=(nothing, nothing, -0.1, 1.1),
-                    ###ylabel=label,
                     titlevisible=false,
                     ylabelvisible=false,
                     yticklabelsvisible=false,
@@ -610,7 +419,6 @@ function inf_tau_grid_bands!(fig, df, syms, labels, fig_inds, transformer; w=100
             grid_i = draw!(sub_i, plt_i,
                 axis=(;
                     limits=(nothing, nothing, 10^-2.5, 10^4.5),
-                    ###ylabel=label,
                     titlevisible=false,
                     ylabelvisible=false,
                     yscale=yscales[j],
@@ -622,7 +430,6 @@ function inf_tau_grid_bands!(fig, df, syms, labels, fig_inds, transformer; w=100
             grid_i = draw!(sub_i, plt_i,
                 axis=(;
                     limits=(nothing, nothing, 10^-2.5, 10^4.5),
-                    ###ylabel=label,
                     ylabelvisible=false,
                     yscale=yscales[j],
                     yticklabelsvisible=false,
@@ -780,7 +587,6 @@ function df_to_stuff_v_temp(df, fb, sb, f_syms; w=100, h=100)
     Colorbar(fig[1, 3],
         limits=(minimum(df[!, :temp]), maximum(df[!, :temp])),
         label="Temperature °C",
-        #colormap=Makie.Categorical(:viridis)
         colormap=cgrad(:viridis, 5, categorical=true)
     )
 
@@ -930,7 +736,6 @@ function cust_gof(insp; cmap=:binary, hbins=100, cbins=1000, w=600, h=600,
         log10.(Float64.(h1.weights) .+ 1),
         colormap=cmap,
         colorrange=(crange_min, crange_max),
-        #colorscale=log10,
         levels=cbins)
     observations_vs_predictions!(
         ax1,
@@ -957,7 +762,6 @@ function cust_gof(insp; cmap=:binary, hbins=100, cbins=1000, w=600, h=600,
         log10.(Float64.(h2.weights) .+ 1),
         colormap=cmap,
         colorrange=(crange_min, crange_max),
-        #colorscale=log10,
         levels=cbins)
     observations_vs_ipredictions!(
         ax2,
@@ -984,7 +788,6 @@ function cust_gof(insp; cmap=:binary, hbins=100, cbins=1000, w=600, h=600,
         log10.(Float64.(h3.weights) .+ 1),
         colormap=cmap,
         colorrange=(crange_min, crange_max),
-        #colorscale=log10,
         levels=cbins)
     wresiduals_vs_time!(
         ax3,
@@ -1011,7 +814,6 @@ function cust_gof(insp; cmap=:binary, hbins=100, cbins=1000, w=600, h=600,
         log10.(Float64.(h4.weights) .+ 1),
         colormap=cmap,
         colorrange=(crange_min, crange_max),
-        #colorscale=log10,
         levels=cbins)
     iwresiduals_vs_ipredictions!(
         ax4,
@@ -1077,15 +879,7 @@ function plot_all_vpcs(vpc_nt; w=100, h=100, text=repeat([[100; 0.5; "asd"]], 58
             draw!(
                 f[i, 1],
                 plt,
-                ###            legend=(; framevisible=false, position=:top),
-                ###            facet=(; linkxaxes=:none),
                 axis=(;
-                    #limits=(nothing, nothing, -0.1, 1.1),
-                    #yticklabelrotation=-pi / 4,
-                    #yticksvisible=false,
-                    #yticklabelsvisible=false,
-                    #xticksvisible=false,
-                    #ticklabelsvisible=false,
                     yticklabelsize=12,
                     xticklabelsize=12,
                     yticks=[0.1, 0.5, 0.9]
@@ -1135,18 +929,6 @@ function plot_all_vpcs(vpc_nt; w=100, h=100, text=repeat([[100; 0.5; "asd"]], 58
     for (ax_i, text_i) in zip(all_axes, text)
         text!(ax_i, text_i[1], text_i[2], text=text_i[3], fontsize=12, rotation=-pi / 2)
     end
-    ###        plt = data(all_df) * mapping(:sim_time, :I_obs, group=:data_τ => nonnumeric, layout=:protocol => prot_renamer) * visual(Lines, label="Observed quantiles") +
-    ###            data(all_df) * mapping(:sim_time, :lower, :upper, group=:sim_τ => nonnumeric, layout=:protocol => prot_renamer) * visual(Band, alpha=0.5, color=:lightblue, label="Simulated 95% CI, τ = [0.1, 0.5, 0.9]") +
-    ###            data(all_df) * mapping(:sim_time, :lower_error, :lower, group=:sim_τ => nonnumeric, layout=:protocol => prot_renamer) * visual(Band, alpha=0.5, color=:red, label="Outliers") +
-    ###            data(all_df) * mapping(:sim_time, :upper, :upper_error, group=:sim_τ => nonnumeric, layout=:protocol => prot_renamer) * visual(Band, alpha=0.5, color=:red)
-    ###
-    ###    axis = (width=w, height=h, xlabel="Time (ms)", ylabel=L"\frac{I}{I_{max}}")
-    ###    draw(
-    ###        plt,
-    ###        legend=(; framevisible=false, position=:top),
-    ###        facet=(; linkxaxes=:none),
-    ###        axis=axis
-    ###    )
 
     return f
 end
@@ -1198,22 +980,21 @@ function example_boxplot_with_traces(df, df_unst; w=100, h=100)
          mapping(
              :time => "Time (ms)",
              :I_obs_ipred => L"\frac{I}{I_{max}}",
-             color=:model_type, # => model_renamer,# => "HH Model Type",
-             col=:model_type => null_renamer, # => "HH Model Type",
+             color=:model_type,
+             col=:model_type => null_renamer,
              group=:id => nonnumeric
          )
     p3 = data(filter(r -> !ismissing(r.I_obs), df_unst)) * visual(Lines, color=(:black, 0.5), linewidth=2) *
          mapping(
              :time => "Time (ms)",
              :I_obs => L"\frac{I}{I_{max}}",
-             col=:model_type => null_renamer, # => "HH Model Type",
+             col=:model_type => null_renamer,
              group=:id => nonnumeric
          )
 
     gr1 = draw!(
         f[1, 5],
         p1,
-        #facet=(; linkxaxes=:none, linkyaxes=:none),
         axis=(
             xticklabelsvisible=false,
         ),
@@ -1222,9 +1003,6 @@ function example_boxplot_with_traces(df, df_unst; w=100, h=100)
     gr2 = draw!(
         f[1, 1:4],
         p2 + p3,
-        #legend=(; framevisible=false, position=:top),
-        #facet=(; linkxaxes=:none, linkyaxes=:none),
-        #axis=axis,)
     )
 
     legend!(
@@ -1247,39 +1025,22 @@ function df_temp_to_plot(df, fb, sb; w=100, h=100)
     for (i, b) in zip(1:2, [fb, sb])
         plt =
             data(filter(r -> r.ctype in b, df)) * mapping(
-                #:temp, # => x -> (10x + 25) => "Temperature (°C)",
-                #[:m1_∞ => "" :m2_∞ => "" :m1_τ => "" :m2_τ => ""],
-                ###:temp => (x -> (10x + 25)) => "", #"Difference in temperature (T - 15°C)",
-                :v => "", # => (x -> (10x + 25)) => "", #"Difference in temperature (T - 15°C)",
-                ###[:m1_∞ => "" :m2_∞ => "" :τ1 => "" :τ2 => ""],
-                ###[:m1_Q10 => "" :m2_Q10 => "" :τ1_Q10 => "" :τ2_Q10 => ""],
+                :v => "",
                 [:τ1_Q10 => "" :τ2_Q10 => ""],
                 col=dims(2) => renamer([L"\tau_1(V)" L"\tau_2(V)"]),
                 row=:ctype => base_renamer,
                 color=:T_ref => renamer((15 => L"\frac{f_{T=15}}{f_{T=25}}", 25 => L"\frac{f_{T=25}}{f_{T=35}}")) => "Ref. Temp.",
-                group=:T_ref => nonnumeric# => renamer((15 => "name1", 25 => "name2"))
+                group=:T_ref => nonnumeric
             ) *
             visual(Lines, linewidth=2)
 
-        #axis = (;
-        #   width=w,
-        #   height=h,
-        #limits=(-88, 88, -0.05, nothing),
-        #xticks=-80:40:80,
-        #xticklabelrotation=pi / 2
-        #)
         gr_i = draw!(
             fig[1, i],
             plt,
             axis=(
-                ###limits=(-80, 80, 10^-1, 10^2.5),
                 limits=(-20, 80, nothing, nothing),
                 xticks=-80:40:80,
-                #yticks=([10^-1, 10^0, 10^1, 10^2], ["10⁻¹", "10⁰", "10¹", "10²"]),
-                #),
-                #    xlabelvisible=false,
                 xticklabelrotation=pi / 2,
-                #yscale=log10,
             ),
             facet=(; linkyaxes=:none)
         )
@@ -1291,16 +1052,6 @@ function df_temp_to_plot(df, fb, sb; w=100, h=100)
     legend!(fig[0, :], gr_i; title="asd", framevisible=false, nbanks=2)
 
     rowsize!(fig.layout, 1, Relative(0.95))
-
-    ###Label(fig[:, 0], L"\log_{10}(f(V)_{T=i} / f(V)_{T=15})", rotation=pi / 2)
-
-    #Colorbar(fig[1, 3],
-    #    limits=(minimum(df[!, :v]), maximum(df[!, :v])),
-    #    label="Voltage (mV)")
-
-    #Colorbar(fig[1, 3],
-    #    limits=(minimum(df[!, :temp]), maximum(df[!, :temp])),
-    #    label="Temperature °C")
 
     return fig
 
@@ -1327,16 +1078,10 @@ function df_temp_to_plot_ipreds(df, fb, sb; w=100, h=100)
             fig[1, i],
             plt,
             axis=(
-                ###limits=(-80, 80, 10^-1, 10^2.5),
                 limits=(-80, 80, nothing, nothing),
                 xticks=-80:40:80,
-                #yticks=([10^-1, 10^0, 10^1, 10^2], ["10⁻¹", "10⁰", "10¹", "10²"]),
-                #),
-                #    xlabelvisible=false,
                 xticklabelrotation=pi / 2,
-                #yscale=log10,
             ),
-            #facet=(; linkyaxes=:none)
         )
     end
 
@@ -1346,16 +1091,6 @@ function df_temp_to_plot_ipreds(df, fb, sb; w=100, h=100)
     legend!(fig[0, :], gr_i; title="asd", framevisible=false, nbanks=2)
 
     rowsize!(fig.layout, 1, Relative(0.95))
-
-    ###Label(fig[:, 0], L"\log_{10}(f(V)_{T=i} / f(V)_{T=15})", rotation=pi / 2)
-
-    #Colorbar(fig[1, 3],
-    #    limits=(minimum(df[!, :v]), maximum(df[!, :v])),
-    #    label="Voltage (mV)")
-
-    #Colorbar(fig[1, 3],
-    #    limits=(minimum(df[!, :temp]), maximum(df[!, :temp])),
-    #    label="Temperature °C")
 
     return fig
 
@@ -1404,15 +1139,12 @@ function plot_data_processing(hd; w=100, h=100)
     lines!(ax11, act_t, act_80, color=:black)
 
     lines!(ax21, dea_t, dea, color=:black)
-    #lines!(ax21, act_t, act_70, color=:red)
 
     lines!(ax31, ina_t, ina, color=:black)
-    #lines!(ax31, act_t, act_70, color=:red)
 
     map(zip(rec_t, rec)) do (t, r)
         lines!(ax41, t, r, color=(:black, 0.3))
     end
-    #lines!(ax41, act_t, act_50, color=:blue)
 
     hidedecorations!(ax11)
     hidedecorations!(ax21)
@@ -1435,17 +1167,14 @@ function plot_data_processing(hd; w=100, h=100)
 
     dea .-= mean(dea[dea_t.<40])
     lines!(ax22, dea_t, dea, color=:black)
-    #lines!(ax22, act_t, act_70, color=:red)
 
     ina .-= mean(ina[ina_t.<40])
     lines!(ax32, ina_t, ina, color=:black)
-    #lines!(ax32, act_t, act_70, color=:red)
 
     map(zip(rec_t, rec)) do (t, r)
         r .-= mean(r[t.<40])
         lines!(ax42, t, r, color=(:black, 0.3))
     end
-    #lines!(ax42, act_t, act_50, color=:blue)
 
     hidedecorations!(ax12)
     hidedecorations!(ax22)
@@ -1469,18 +1198,15 @@ function plot_data_processing(hd; w=100, h=100)
     dea[1000:3991] .= denoise(dea[1000:3991])[1]
     dea[4100:5991] .= denoise(dea[4100:5991])[1]
     lines!(ax23, dea_t, dea, color=:black)
-    #lines!(ax23, act_t, act_70, color=:red)
 
     ina[1000:15990] .= denoise(ina[1000:15990])[1]
     ina[16100:16981] .= denoise(ina[16100:16981])[1]
     lines!(ax33, ina_t, ina, color=:black)
-    #lines!(ax33, act_t, act_70, color=:red)
 
     map(zip(rec_t, rec)) do (t, r)
         r[1000:15990] .= denoise(r[1000:15990])[1]
         lines!(ax43, t, r, color=(:black, 0.3))
     end
-    #lines!(ax43, act_t, act_50, color=:blue)
 
     hidedecorations!(ax13)
     hidedecorations!(ax23)
@@ -1573,7 +1299,6 @@ function plot_data_processing(hd; w=100, h=100)
     dea[3992:4099] .= missing
     dea[5992:6099] .= missing
     lines!(ax25, collect(skipmissing(dea_t)), collect(skipmissing(dea)), color=:black)
-    #lines!(ax25, collect(skipmissing(act_t)), collect(skipmissing(act_70)), color=:red)
 
     ina_t = Vector{Union{Float64,Missing}}(ina_t)
     ina = Vector{Union{Float64,Missing}}(ina)
@@ -1588,7 +1313,6 @@ function plot_data_processing(hd; w=100, h=100)
     ina[15991:16099] .= missing
     ina[16982:17099] .= missing
     lines!(ax35, collect(skipmissing(ina_t)), collect(skipmissing(ina)), color=:black)
-    #lines!(ax35, collect(skipmissing(act_t)), collect(skipmissing(act_70)), color=:red)
 
 
     rec_t = map(rec_t) do t
@@ -1616,7 +1340,6 @@ function plot_data_processing(hd; w=100, h=100)
     map(zip(rec_t, rec)) do (t, r)
         lines!(ax45, collect(skipmissing(t)), collect(skipmissing(r)), color=(:black, 0.3))
     end
-    #lines!(ax45, collect(skipmissing(act_t)), collect(skipmissing(act_50)), color=:blue)
 
     hidedecorations!(ax15)
     hidedecorations!(ax25)
@@ -1624,7 +1347,7 @@ function plot_data_processing(hd; w=100, h=100)
     hidedecorations!(ax45)
 
     ### =====================
-    ###
+
     ax16 = Axis(fig[1, 6], title="MAPE exclusion", limits=(-35, 800, -0.1, 1.1))
     ax26 = Axis(fig[2, 6], limits=(-35, 800, -0.1, 1.1))
     ax36 = Axis(fig[3, 6], limits=(-85, 1800, -0.1, 1.1))

@@ -6,13 +6,13 @@ end
 function act_downsampler(
     i,
     t;
-    set_baseline_i = false,
-    normalize_i = false,
-    act_norm = nothing,
-    denoiser = x -> x,
-    downsampler = (t, s) -> (t, s),
-    downsampler_bins = nothing,
-    exclude_negatives = false,
+    set_baseline_i=false,
+    normalize_i=false,
+    act_norm=nothing,
+    denoiser=x -> x,
+    downsampler=(t, s) -> (t, s),
+    downsampler_bins=nothing,
+    exclude_negatives=false,
 )
 
     if set_baseline_i
@@ -41,8 +41,6 @@ function act_downsampler(
     sub4 = []
     t4 = []
 
-    ###    sub5 = i[1000:5991]
-    ###    t5   = t[1000:5991]
     t5, sub5 = downsampler(t[1000:5991], i[1000:5991], downsampler_bins[:Activation])
 
     t6 = t[icr(6100, 6990, 3)]
@@ -59,15 +57,15 @@ end
 function dea_downsampler(
     i,
     t;
-    set_baseline_i = false,
-    rescale = false,
-    max_act = nothing,
-    normalize_i = false,
-    act_norm = nothing,
-    denoiser = x -> x,
-    downsampler = (t, s) -> (t, s),
-    downsampler_bins = nothing,
-    exclude_negatives = false,
+    set_baseline_i=false,
+    rescale=false,
+    max_act=nothing,
+    normalize_i=false,
+    act_norm=nothing,
+    denoiser=x -> x,
+    downsampler=(t, s) -> (t, s),
+    downsampler_bins=nothing,
+    exclude_negatives=false,
 )
 
     if set_baseline_i
@@ -100,12 +98,7 @@ function dea_downsampler(
     sub3 = i[icr(500, 980, 3)]
     t3 = t[icr(500, 980, 3)]
 
-    ###    sub5 = i[1000:3991]
-    ###    t5   = t[1000:3991]
     t5, sub5 = downsampler(t[1000:3991], i[1000:3991], downsampler_bins[:Deactivation][1])
-
-    ###    sub6 = i[4100:5991]
-    ###    t6   = t[4100:5991]
     t6, sub6 = downsampler(t[4100:5991], i[4100:5991], downsampler_bins[:Deactivation][2])
 
     sub7 = i[icr(6100, 6990, 3)]
@@ -121,15 +114,15 @@ end
 function ina_downsampler(
     i,
     t;
-    set_baseline_i = false,
-    rescale = false,
-    max_act = nothing,
-    normalize_i = false,
-    act_norm = nothing,
-    denoiser = x -> x,
-    downsampler = (t, s) -> (t, s),
-    downsampler_bins = nothing,
-    exclude_negatives = false,
+    set_baseline_i=false,
+    rescale=false,
+    max_act=nothing,
+    normalize_i=false,
+    act_norm=nothing,
+    denoiser=x -> x,
+    downsampler=(t, s) -> (t, s),
+    downsampler_bins=nothing,
+    exclude_negatives=false,
 )
 
     if set_baseline_i
@@ -180,15 +173,15 @@ end
 function rec_downsampler(
     i,
     t;
-    set_baseline_i = false,
-    rescale = false,
-    max_act = nothing,
-    normalize_i = false,
-    act_norm = nothing,
-    denoiser = x -> x,
-    downsampler = (t, s) -> (t, s),
-    downsampler_bins = nothing,
-    exclude_negatives = false,
+    set_baseline_i=false,
+    rescale=false,
+    max_act=nothing,
+    normalize_i=false,
+    act_norm=nothing,
+    denoiser=x -> x,
+    downsampler=(t, s) -> (t, s),
+    downsampler_bins=nothing,
+    exclude_negatives=false,
 )
 
     li = length(i)
@@ -223,15 +216,11 @@ function rec_downsampler(
     sub3 = i[icr(500, 980, 3)]
     t3 = t[icr(500, 980, 3)]
 
-    ###    sub4 = i[1000:15990]
-    ###    t4   = t[1000:15990]
     t4, sub4 = downsampler(t[1000:15990], i[1000:15990], downsampler_bins[:Recovery][1])
 
     sub5 = i[icr(16100, li - 3020, 3)]
     t5 = t[icr(16100, li - 3020, 3)]
 
-    ###    sub6 = i[(li-2995):(li-1000)]
-    ###    t6   = t[(li-2995):(li-1000)]
     t6, sub6 = downsampler(
         t[(li-2995):(li-1000)],
         i[(li-2995):(li-1000)],
