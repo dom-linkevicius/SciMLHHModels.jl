@@ -1,3 +1,4 @@
+Manifest.toml
 *.nwb
 Data_processed/*
 Data_raw/*
