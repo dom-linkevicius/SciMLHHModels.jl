@@ -91,35 +91,4 @@ export kv34_bl_ref_model
 export kv43_bl_model
 export kv43_bl_ref_model
 
-
-###include("data_wrangling/data_wrangling.jl")
-###export load_folder, hdf5_to_CellRecordings, CellRecordings_to_stacked_subjects
-###export naive_handmade_subsampling_filter, naive_handmade_minimal_filter
-###export rmse
-###export n_avg_filter
-###export load_process_split_data
-###export load_process_split_all_data
-###export save_interpolations
-
-###include("protocol_setups.jl")
-###include("exclude_cells.jl")
-###export all_channels_exclusion
-###
-###include("plot_functions.jl")
-###export split_plot_stacked_preds
-###export plot_act_max_on_axis
-###export baseline_boxplots
-###export plot_act_max_and_boxplots
-######export plot_grid_cells
-######export plot_o_∞
-######export plot_voltage_vs_temp
-######export plot_reactions_grid
-######export plot_boxplots_diff_temps
-######export plot_boxplots_kv11
-######export plot_boxplots_bernstein
-######export plot_reactions_grid_at_temp
-###
-###include("downsampling.jl")
-###export M4downsample
-
 end

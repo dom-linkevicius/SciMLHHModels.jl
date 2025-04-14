@@ -8,3 +8,5 @@ Models_split/
 Models_classical/df_no_ref_full.jls
 Models_classical/df_with_ref_full.jls
 Plots_model_v2_7_cells_no_kv18_kv42_kv123/pooled_protocol_vpcs_foce.jls
+Models_split/lambda_0.0001_Nrandeff_2_NLinf_2_NLtau_2_NH_5/df_full.jls
+Models_split/lambda_0.0001_Nrandeff_2_NLinf_2_NLtau_2_NH_5/es_df.jls
